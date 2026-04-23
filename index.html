@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MóvilMarket | Catálogo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo"><h1>MóvilMarket</h1></div>
+            <input type="text" class="search-bar" id="search" placeholder="Buscar modelo..." onkeyup="filtrar()">
+            <a href="comparativa.html" class="buy-btn" style="background: var(--accent-purple); padding: 10px 20px;">Comparar Equipos</a>
+        </div>
+        <nav>
+            <a href="#" onclick="filtrarPorCat('todos')">Todos</a>
+            <a href="#" onclick="filtrarPorCat('Samsung')">Samsung</a>
+            <a href="#" onclick="filtrarPorCat('iPhone')">iPhone</a>
+            <a href="#" onclick="filtrarPorCat('Redmi')">Redmi</a>
+            <a href="#" onclick="filtrarPorCat('Tecno')">Tecno</a>
+            <a href="#" onclick="filtrarPorCat('Infinix')">Infinix</a>
+            <a href="#" onclick="filtrarPorCat('Realme')">Realme</a>
+            <a href="#" onclick="filtrarPorCat('Oppo')">Oppo</a>
+            <a href="#" onclick="filtrarPorCat('Pixel')">Google Pixel</a>
+            <a href="#" onclick="filtrarPorCat('Motorola')">Motorola</a>
+            <a href="#" onclick="filtrarPorCat('Honor')">Honor</a>
+            <a href="nosotros.html" class="nav-special">Nosotros</a>
+        </nav>
+    </header>
+
+    <main><div class="grid-productos" id="lista"></div></main>
+
+    <footer><p>&copy; 2026 MóvilMarket Jinotega</p></footer>
+
+    <script>
+        const telefonos = [
+            
+            { marca: "Google", modelo: "Pixel 8 Pro", precio: "850", ram: "12GB", cpu: "Tensor G3", img: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg" },
+            { marca: "Google", modelo: "Pixel 7a", precio: "420", ram: "8GB", cpu: "Tensor G2", img: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-7a.jpg" },
+            { marca: "Motorola", modelo: "Edge 50 Pro", precio: "580", ram: "12GB", cpu: "Snapdragon 7 Gen 3", img: "https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-50-pro.jpg" },
+            { marca: "Motorola", modelo: "Moto G84", precio: "265", ram: "12GB", cpu: "Snapdragon 695", img: "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g84.jpg" },
+            { marca: "Honor", modelo: "Magic6 Pro", precio: "1050", ram: "12GB", cpu: "Snapdragon 8 Gen 3", img: "https://fdn2.gsmarena.com/vv/bigpic/honor-magic6-pro.jpg" },
+            { marca: "Honor", modelo: "Honor X8b", precio: "240", ram: "8GB", cpu: "Snapdragon 680", img: "https://fdn2.gsmarena.com/vv/bigpic/honor-x8b.jpg" },
+            { marca: "Samsung", modelo: "Galaxy S24 Ultra", precio: "1150", ram: "12GB", cpu: "Snapdragon 8 Gen 3", img: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g-sm-s928-stylus.jpg" },
+            { marca: "Samsung", modelo: "Galaxy A55", precio: "410", ram: "8GB", cpu: "Exynos 1480", img: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a55.jpg" },
+            { marca: "Samsung", modelo: "Galaxy Z Fold5", precio: "1350", ram: "12GB", cpu: "Snapdragon 8 Gen 2", img: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold5-5g.jpg" },
+            { marca: "iPhone", modelo: "iPhone 13", precio: "580", ram: "4GB", cpu: "A15 Bionic", img: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg" },
+            { marca: "iPhone", modelo: "iPhone 15 Pro Max", precio: "1099", ram: "8GB", cpu: "A17 Pro", img: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg" },
+            { marca: "iPhone", modelo: "iPhone 15", precio: "799", ram: "6GB", cpu: "A16 Bionic", img: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15.jpg" },
+            { marca: "iPhone", modelo: "iPhone 14", precio: "650", ram: "6GB", cpu: "A15 Bionic", img: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg" },
+            { marca: "Redmi", modelo: "Note 13 Pro+", precio: "385", ram: "12GB", cpu: "Dimensity 7200 Ultra", img: "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-pro-plus.jpg" },
+            { marca: "Redmi", modelo: "Note 13 Pro 4G", precio: "260", ram: "8GB", cpu: "Helio G99 Ultra", img: "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-pro.jpg" },
+            { marca: "Redmi", modelo: "13C", precio: "135", ram: "6GB", cpu: "Helio G85", img: "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-13c.jpg" },
+            { marca: "Infinix", modelo: "GT 20 Pro", precio: "340", ram: "12GB", cpu: "Dimensity 8200 Ultimate", img: "https://fdn2.gsmarena.com/vv/bigpic/infinix-gt-20-pro.jpg" },
+            { marca: "Tecno", modelo: "Pova 6 Pro", precio: "245", ram: "12GB", cpu: "Dimensity 6080", img: "https://cdn.prod.website-files.com/632e1b3fb161a903129c733e/673b82f9fbc296b62bb4903a_673b343682668cae00901574_tecno%2520pova%25206%25201.webp" },
+            { marca: "Tecno", modelo: "Spark 20 Pro+", precio: "195", ram: "8GB", cpu: "Helio G99", img: "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-20-pro-plus.jpg" },
+            { marca: "Tecno", modelo: "Camon 30 Premier", precio: "390", ram: "12GB", cpu: "Dimensity 8200", img: "https://www.smcyberzone.com/app/uploads/2024/02/CYBERZONE-WEBSITE-UPLOAD-1080-%C3%97-1080-px-2024-06-04T141314.693.png" },
+            { marca: "Infinix", modelo: "Note 40 Pro", precio: "225", ram: "8GB", cpu: "Helio G99 Ultimate", img: "https://i.blogs.es/76c522/infinix-note-40-pro-plus-5g-lanzamiento-precio-mexico-ficha-tecnica-caracteristicas/840_560.jpeg" },
+            { marca: "Infinix", modelo: "Zero 30 5G", precio: "310", ram: "12GB", cpu: "Dimensity 8020", img: "https://www.elryan.com/img/600/600/resize/catalog/product/6/4/64dcb7a9026da90036033d6a19357zer-81869.jpg" },
+            { marca: "Infinix", modelo: "Hot 40 Pro", precio: "175", ram: "8GB", cpu: "Helio G99", img: "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-40-pro.jpg" },
+            { marca: "Realme", modelo: "12 Pro+", precio: "480", ram: "12GB", cpu: "Snapdragon 7s Gen 2", img: "https://fdn2.gsmarena.com/vv/bigpic/realme-12-pro-plus.jpg" },
+            { marca: "Realme", modelo: "GT5", precio: "550", ram: "16GB", cpu: "Snapdragon 8 Gen 2", img: "https://fdn2.gsmarena.com/vv/bigpic/realme-gt5.jpg" },
+            { marca: "Realme", modelo: "C67", precio: "185", ram: "8GB", cpu: "Snapdragon 685", img: "https://centresouq.com/cdn/shop/files/7_0f1b7b2a-86b3-42e2-a1d5-623a58082782.jpg?v=1706781914" },
+            { marca: "Oppo", modelo: "Reno11 Pro", precio: "520", ram: "12GB", cpu: "Dimensity 8200", img: "https://m.media-amazon.com/images/I/51VHf1Be-XL._AC_UF1000,1000_QL80_.jpg" },
+            { marca: "Oppo", modelo: "Find X7 Ultra", precio: "990", ram: "16GB", cpu: "Snapdragon 8 Gen 3", img: "https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7-ultra.jpg" },
+            { marca: "Oppo", modelo: "A78 4G", precio: "210", ram: "8GB", cpu: "Snapdragon 680", img: "https://www.oppo.com/content/dam/oppo/product-asset-library/specs/a78-4g/a78-bg.png" },
+            { marca: "RedMagic", modelo: "9 Pro", precio: "780", ram: "16GB", cpu: "Snapdragon 8 Gen 3", img: "https://fdn2.gsmarena.com/vv/bigpic/zte-nubia-red-magic-9-pro.jpg" },
+            { marca: "RedMagic", modelo: "8S Pro", precio: "690", ram: "12GB", cpu: "Snapdragon 8+ Gen 2", img: "https://fdn2.gsmarena.com/vv/bigpic/zte-nubia-red-magic-8s-pro.jpg" },
+            { marca: "RedMagic", modelo: "7S Pro", precio: "550", ram: "12GB", cpu: "Snapdragon 8+ Gen 1", img: "https://fdn2.gsmarena.com/vv/bigpic/zte-nubia-red-magic-7s-pro.jpg" }
+        ];
+
+
+
+        function renderizar(datos = telefonos) {
+            const grid = document.getElementById('lista');
+            grid.innerHTML = datos.map(t => `
+                <article class="card">
+                    <div class="image-box"><img src="${t.img}" onerror="this.src='https://via.placeholder.com/250?text=Movil'"></div>
+                    <div class="info">
+                        <span class="brand">${t.marca}</span>
+                        <h3 class="model">${t.modelo}</h3>
+                        <p class="specs">⚙️ ${t.cpu} | 🧠 ${t.ram}</p>
+                        <span class="price">US$ ${t.price || t.precio}</span>
+                        <a href="https://wa.me/50557659408?text=Hola,%20me%20interesa%20el%20${t.modelo}" class="buy-btn" target="_blank" style="background: #25D366;">WhatsApp</a>
+                    </div>
+                </article>`).join('');
+        }
+
+        function filtrar() {
+            const val = document.getElementById('search').value.toLowerCase();
+            renderizar(telefonos.filter(t => t.modelo.toLowerCase().includes(val) || t.marca.toLowerCase().includes(val)));
+        }
+
+        function filtrarPorCat(cat) {
+            if(cat === 'todos') renderizar(telefonos);
+            else renderizar(telefonos.filter(t => t.marca.toLowerCase() === cat.toLowerCase()));
+        }
+
+        renderizar();
+    </script>
+</body>
+</html>
